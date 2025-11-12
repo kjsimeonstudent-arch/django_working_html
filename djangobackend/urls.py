@@ -17,9 +17,12 @@ Including another URLconf
 
 from django.urls import path, include
 from django.contrib import admin
+from .views import homepage_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('registration/', include('registration.urls')),
 
+    #2 add and match the function name in "views.py"
+    path('', homepage_view, name='home'),
 ]

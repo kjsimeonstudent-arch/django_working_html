@@ -1,4 +1,4 @@
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from .models import Registration
 from .serializers import RegistrationSerializer
 from rest_framework import status
@@ -42,3 +42,9 @@ def list_users(request):
     users = Registration.objects.all()
     serializer = RegistrationSerializer(users, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+
+#5 
+def login_view(request):
+    return render(request, 'registration/loginpage.html')  # match the template name

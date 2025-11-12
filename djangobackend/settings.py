@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-n0c&cb^79(oaw!%g&rbpurus1y@j8iie7l2hw%#m3pq^lsxtw0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["http://127.0.0.1:8000/admin/", '127.0.0.1']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']    #!! updated local hosts
 
 
 # Application definition
@@ -57,10 +57,11 @@ MIDDLEWARE = [
 CORS_ALLOW_ALL_ORIGINS = True
 ROOT_URLCONF = 'djangobackend.urls'
 
+#1 Templates configuration
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "djangobackend" / 'templates'], #1. match the path to templates folder
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
